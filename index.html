@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STRIKE HUB SERVICES — Blood Strike Accounts & Vault</title>
+  <title>STRIKE HUB SERVICES — Blood Strike Accounts & Skins</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07090f;
-      --surface: rgba(15, 20, 32, 0.78);
-      --surface-hover: rgba(22, 29, 46, 0.92);
-      --border: rgba(148, 163, 184, 0.14);
-      --accent: #00e5ff;
-      --accent-soft: rgba(0, 229, 255, 0.16);
-      --gold: #fbbf24;
+      --bg: #05070e;
+      --card: rgba(17, 23, 42, 0.88);
+      --card-hi: rgba(25, 34, 62, 0.96);
+      --line: rgba(148, 163, 184, 0.18);
+      --cyan: #00f0ff;
+      --violet: #a855f7;
+      --amber: #facc15;
       --wa: #25d366;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #ffffff;
+      --sub: #a5b4cf;
     }
 
     * {
@@ -39,47 +39,46 @@
       min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 88% 35%, rgba(251, 191, 36, 0.08) 0%, transparent 42%),
-        linear-gradient(180deg, #07090f 0%, #0b0f1a 100%);
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #05070e 0%, #090d1a 100%);
     }
 
-    /* Swift-slow smooth reveal animation */
-    @keyframes swiftSlowReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
+    @keyframes swiftGlide {
+      from {
+        opacity: 0.25;
+        transform: translateY(14px);
       }
-      100% {
+      to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    .reveal-item {
-      opacity: 0;
-      animation: swiftSlowReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .glide-in {
+      animation: swiftGlide 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* ================= HEADER ================= */
+    /* ================= TOP BAR ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 9, 15, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 13px 18px;
+      background: rgba(5, 7, 14, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      padding: 12px 16px;
     }
 
-    .nav-wrap {
-      max-width: 1180px;
+    .nav-inner {
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -89,286 +88,283 @@
       text-decoration: none;
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #041018;
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #05070e;
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
     }
 
-    .brand-title {
+    .brand-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      font-size: 0.96rem;
+      letter-spacing: 0.7px;
       color: #fff;
       line-height: 1.1;
     }
 
-    .brand-sub {
+    .brand-tag {
       font-size: 0.62rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
-      color: var(--accent);
+      color: var(--cyan);
       text-transform: uppercase;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-contact {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
     }
 
     .nav-wa {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      color: #4ade80;
+      background: var(--wa);
+      color: #04150a;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .nav-wa:hover {
-      background: var(--wa);
-      color: #05160b;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
     }
 
     /* ================= HERO ================= */
     .hero {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 40px 18px 28px;
+      padding: 36px 16px 24px;
       text-align: center;
     }
 
-    .pill {
+    .badge-top {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(0, 229, 255, 0.32);
-      color: var(--accent);
+      gap: 7px;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.16), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      color: var(--cyan);
+      font-size: 0.7rem;
+      font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h2 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.75rem, 5vw, 3rem);
+      font-size: clamp(1.85rem, 5.5vw, 3.1rem);
       font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 14px;
+      line-height: 1.12;
       text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
     .hero h2 span {
-      background: linear-gradient(90deg, var(--accent), var(--gold));
+      background: linear-gradient(90deg, var(--cyan), var(--amber), var(--violet));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      max-width: 600px;
-      margin: 0 auto 24px;
-      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 22px;
+      color: var(--sub);
       font-size: 0.94rem;
       line-height: 1.6;
     }
 
-    .hero-btns {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .btn-main {
-      background: linear-gradient(135deg, var(--accent), #0284c7);
-      color: #041018;
+    .btn-glow {
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+      color: #04101c;
       font-weight: 800;
-      font-size: 0.88rem;
-      padding: 13px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 229, 255, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .btn-main:hover { transform: translateY(-2px); }
-
-    .btn-ghost {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
       font-size: 0.88rem;
       padding: 13px 22px;
       border-radius: 12px;
       text-decoration: none;
+      box-shadow: 0 8px 26px rgba(0, 240, 255, 0.32);
     }
 
-    /* ================= METRICS ================= */
-    .metrics {
-      max-width: 1080px;
-      margin: 8px auto 44px;
-      padding: 0 18px;
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 13px 20px;
+      border-radius: 12px;
+      text-decoration: none;
     }
 
-    .metrics-box {
+    /* ================= STATS ================= */
+    .stats-wrap {
+      max-width: 1060px;
+      margin: 8px auto 38px;
+      padding: 0 16px;
+    }
+
+    .stats-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px 10px;
-      backdrop-filter: blur(14px);
+      padding: 15px 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .metric {
+    .stat-box {
       text-align: center;
-      border-right: 1px solid var(--border);
+      border-right: 1px solid var(--line);
     }
 
-    .metric:last-child { border-right: none; }
+    .stat-box:last-child { border-right: none; }
 
-    .metric strong {
+    .stat-box strong {
       display: block;
       font-family: 'Orbitron', sans-serif;
       font-size: 1rem;
-      color: #fff;
+      color: var(--cyan);
       margin-bottom: 2px;
     }
 
-    .metric span {
-      font-size: 0.68rem;
-      color: var(--muted);
+    .stat-box span {
+      font-size: 0.66rem;
+      color: var(--sub);
       text-transform: uppercase;
       letter-spacing: 0.7px;
+      font-weight: 700;
     }
 
     /* ================= SECTIONS ================= */
     section {
-      max-width: 1180px;
-      margin: 0 auto 56px;
-      padding: 0 18px;
+      max-width: 1160px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
     }
 
-    .sec-head {
-      margin-bottom: 20px;
+    .sec-title-wrap {
+      margin-bottom: 18px;
     }
 
-    .sec-tag {
+    .sec-kicker {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
-      color: var(--gold);
+      color: var(--amber);
       text-transform: uppercase;
       display: block;
       margin-bottom: 4px;
     }
 
-    .sec-title {
+    .sec-heading {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.35rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #fff;
     }
 
-    .sec-sub {
-      color: var(--muted);
+    .sec-desc {
+      color: var(--sub);
       font-size: 0.88rem;
       margin-top: 4px;
     }
 
     /* ================= SERVICES ================= */
-    .services-grid {
+    .services-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    .srv-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .service-box {
+      background: linear-gradient(160deg, rgba(24, 33, 58, 0.92), rgba(12, 16, 30, 0.95));
+      border: 1px solid rgba(0, 240, 255, 0.22);
       border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
 
-    .srv-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 229, 255, 0.45);
-      background: var(--surface-hover);
-    }
-
-    .srv-badge {
+    .service-tag {
       display: inline-block;
       width: fit-content;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.9px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 1px;
       text-transform: uppercase;
       padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
       margin-bottom: 10px;
     }
 
-    .srv-card h3 {
+    .service-box h3 {
       font-family: 'Orbitron', sans-serif;
       font-size: 1rem;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
+      color: #fff;
     }
 
-    .srv-card p {
+    .service-box p {
       font-size: 0.84rem;
-      color: var(--muted);
+      color: var(--sub);
       line-height: 1.55;
       margin-bottom: 16px;
     }
 
-    .srv-btn {
+    .service-wa-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 11px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(37, 211, 102, 0.12));
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: #4ade80;
+      font-size: 0.82rem;
+      font-weight: 800;
       text-decoration: none;
-      transition: all 0.2s ease;
     }
 
-    .srv-btn:hover {
-      background: var(--wa);
-      border-color: var(--wa);
-      color: #04150a;
-    }
-
-    /* ================= GALLERY ================= */
-    .filter-row {
+    /* ================= GALLERY + SEE MORE ================= */
+    .filter-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -376,101 +372,92 @@
       margin-bottom: 16px;
     }
 
-    .filter-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--sub);
       padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
     }
 
-    .filter-chip.active, .filter-chip:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #041018;
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+      border-color: transparent;
+      color: #04101c;
     }
 
-    .vault-grid {
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     @media (min-width: 768px) {
-      .vault-grid {
+      .gallery-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
       }
-      .vault-card.wide {
+      .photo-card.featured {
         grid-column: span 2;
       }
     }
 
-    .vault-card {
+    .photo-card {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      background: #0d121d;
-      border: 1px solid var(--border);
+      background: #101627;
+      border: 1px solid rgba(0, 240, 255, 0.24);
       aspect-ratio: 16 / 10;
       cursor: pointer;
-      transition: transform 0.28s ease, border-color 0.28s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .vault-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 229, 255, 0.55);
-    }
-
-    .vault-card img {
+    .photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s ease;
     }
 
-    .vault-card:hover img { transform: scale(1.05); }
-
-    .vault-top {
+    .photo-top {
       position: absolute;
-      top: 9px;
-      left: 9px;
-      right: 9px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
     }
 
-    .tag-pill {
-      background: rgba(7, 9, 15, 0.84);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--gold);
+    .chip-label {
+      background: rgba(5, 7, 14, 0.86);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--amber);
       font-family: 'Orbitron', sans-serif;
       font-size: 0.6rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 8px;
       border-radius: 6px;
       text-transform: uppercase;
     }
 
-    .tag-pill.cyan {
-      border-color: rgba(0, 229, 255, 0.5);
-      color: var(--accent);
+    .chip-label.gun-chip {
+      border-color: rgba(0, 240, 255, 0.6);
+      color: var(--cyan);
     }
 
-    .zoom-badge {
+    .expand-icon {
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      background: rgba(7, 9, 15, 0.84);
-      border: 1px solid var(--border);
+      background: rgba(5, 7, 14, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       font-size: 12px;
       display: flex;
@@ -478,48 +465,140 @@
       justify-content: center;
     }
 
-    .vault-bottom {
+    .photo-bottom {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 26px 11px 10px;
-      background: linear-gradient(to top, rgba(5, 7, 12, 0.96) 15%, rgba(5, 7, 12, 0.5) 65%, transparent 100%);
+      padding: 26px 10px 9px;
+      background: linear-gradient(to top, rgba(4, 6, 12, 0.96) 20%, rgba(4, 6, 12, 0.55) 65%, transparent 100%);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .vault-name {
-      font-size: 0.76rem;
-      font-weight: 700;
+    .photo-title {
+      font-size: 0.75rem;
+      font-weight: 800;
       color: #fff;
       display: block;
+      line-height: 1.2;
     }
 
-    .vault-sub {
-      font-size: 0.63rem;
-      color: var(--muted);
+    .photo-hint {
+      font-size: 0.62rem;
+      color: var(--sub);
       display: block;
     }
 
-    .ask-btn {
-      background: var(--accent);
-      color: #041018;
+    .ask-pill-btn {
+      background: var(--wa);
+      color: #04150a;
       border: none;
       border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 0.68rem;
+      padding: 6px 9px;
+      font-size: 0.66rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
+    }
+
+    .see-more-wrap {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .see-more-btn {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(0, 240, 255, 0.2));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* ================= CONTACT US SECTION ================= */
+    .contact-card {
+      background: linear-gradient(145deg, rgba(19, 27, 50, 0.95), rgba(10, 14, 26, 0.98));
+      border: 1px solid rgba(37, 211, 102, 0.42);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .contact-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .contact-card p {
+      color: var(--sub);
+      font-size: 0.88rem;
+      max-width: 520px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+    }
+
+    .wa-number-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(5, 7, 14, 0.8);
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .contact-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .wa-big-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #04150a;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
     }
 
     /* ================= LIGHTBOX ================= */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 11, 0.96);
-      backdrop-filter: blur(16px);
+      background: rgba(4, 6, 12, 0.97);
       z-index: 1000;
       display: none;
       flex-direction: column;
@@ -529,7 +608,7 @@
 
     .lightbox.open { display: flex; }
 
-    .lb-top {
+    .lb-head {
       max-width: 1000px;
       width: 100%;
       margin: 0 auto;
@@ -538,52 +617,52 @@
       align-items: center;
     }
 
-    .lb-num {
+    .lb-counter {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 700;
+      color: var(--cyan);
+      font-weight: 800;
     }
 
-    .lb-x {
+    .lb-close {
       width: 36px;
       height: 36px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line);
       color: #fff;
       font-size: 18px;
       cursor: pointer;
     }
 
-    .lb-mid {
+    .lb-body {
       position: relative;
       flex: 1;
       max-width: 1050px;
       width: 100%;
-      margin: 12px auto;
+      margin: 10px auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .lb-mid img {
+    .lb-body img {
       max-width: 100%;
       max-height: 70vh;
       border-radius: 14px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       object-fit: contain;
     }
 
-    .lb-arrow {
+    .lb-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(15, 20, 32, 0.88);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--line);
       color: #fff;
       font-size: 20px;
       cursor: pointer;
@@ -592,20 +671,20 @@
     .lb-prev { left: 6px; }
     .lb-next { right: 6px; }
 
-    .lb-bot {
+    .lb-foot {
       max-width: 600px;
       width: 100%;
       margin: 0 auto;
       text-align: center;
     }
 
-    .lb-title {
+    .lb-caption {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.9rem;
       margin-bottom: 10px;
     }
 
-    .lb-wa {
+    .lb-wa-link {
       display: block;
       width: 100%;
       padding: 13px;
@@ -617,33 +696,11 @@
       text-decoration: none;
     }
 
-    /* ================= CTA & FOOTER ================= */
-    .cta-box {
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(15, 20, 32, 0.92));
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 20px;
-      padding: 28px 20px;
-      text-align: center;
-    }
-
-    .cta-box h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      max-width: 540px;
-      margin: 0 auto 20px;
-      line-height: 1.6;
-    }
-
+    /* ================= FLOAT WA & FOOTER ================= */
     .float-wa {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 16px;
+      right: 16px;
       z-index: 90;
       background: var(--wa);
       color: #04150a;
@@ -652,126 +709,93 @@
       font-weight: 800;
       font-size: 0.82rem;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.4);
     }
 
     footer {
       text-align: center;
-      padding: 24px 18px 80px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
+      padding: 24px 16px 80px;
+      border-top: 1px solid var(--line);
+      color: var(--sub);
       font-size: 0.78rem;
     }
   </style>
 </head>
 <body>
 
-  <header class="reveal-item" style="animation-delay: 0.04s;">
-    <div class="nav-wrap">
+  <header class="glide-in">
+    <div class="nav-inner">
       <a href="#" class="brand">
-        <div class="brand-badge" id="brand-initials">SH</div>
+        <div class="logo-box" id="ui-initials">SH</div>
         <div>
-          <div class="brand-title" id="brand-name">STRIKE HUB</div>
-          <div class="brand-sub" id="brand-sub">SERVICES</div>
+          <div class="brand-name" id="ui-brand">STRIKE HUB</div>
+          <div class="brand-tag" id="ui-sub">SERVICES</div>
         </div>
       </a>
-      <a href="#" id="nav-wa" target="_blank" class="nav-wa">WhatsApp Us</a>
+      <div class="nav-actions">
+        <a href="#contact-us" class="nav-contact">Contact</a>
+        <a href="#" id="nav-wa" class="nav-wa">WhatsApp</a>
+      </div>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="pill reveal-item" style="animation-delay: 0.12s;" id="hero-pill">Blood Strike Account & Skin Hub</div>
-    <h2 class="reveal-item" style="animation-delay: 0.22s;" id="hero-heading">Blood Strike <span>Guns & Skins</span></h2>
-    <p class="reveal-item" style="animation-delay: 0.32s;" id="hero-desc">Check out the guns, skins, and setups we supply. Tap any photo to inspect or ask on WhatsApp for available accounts.</p>
-    <div class="hero-btns reveal-item" style="animation-delay: 0.42s;">
-      <a href="#" id="hero-wa" target="_blank" class="btn-main">Order on WhatsApp</a>
-      <a href="#vault" class="btn-ghost">View Showcase ↓</a>
+  <div class="hero glide-in">
+    <div class="badge-top" id="ui-pill">Blood Strike Accounts & Customizer</div>
+    <h2 id="ui-hero-title">Blood Strike <span>Guns & Skins</span></h2>
+    <p id="ui-hero-desc">See the guns, skins, and setups we supply. Tap any photo to inspect or message Strike Hub Services directly on WhatsApp.</p>
+    <div class="hero-cta-row">
+      <a href="#" id="hero-wa" class="btn-glow">Chat on WhatsApp</a>
+      <a href="#vault" class="btn-outline">See Showcase ↓</a>
     </div>
   </div>
 
-  <div class="metrics reveal-item" style="animation-delay: 0.5s;">
-    <div class="metrics-box">
-      <div class="metric">
-        <strong id="m1-v">100%</strong>
-        <span id="m1-l">Clean Accounts</span>
+  <div class="stats-wrap glide-in">
+    <div class="stats-bar">
+      <div class="stat-box">
+        <strong id="ui-s1v">100%</strong>
+        <span id="ui-s1l">Verified Deals</span>
       </div>
-      <div class="metric">
-        <strong id="m2-v">FAST</strong>
-        <span id="m2-l">Quick Deal</span>
+      <div class="stat-box">
+        <strong id="ui-s2v">FAST</strong>
+        <span id="ui-s2l">Quick Response</span>
       </div>
-      <div class="metric">
-        <strong id="m3-v">CUSTOM</strong>
-        <span id="m3-l">By Request</span>
+      <div class="stat-box">
+        <strong id="ui-s3v">CUSTOM</strong>
+        <span id="ui-s3l">Skin Matching</span>
       </div>
     </div>
   </div>
 
-  <section id="services">
-    <div class="sec-head reveal-item" style="animation-delay: 0.56s;">
-      <span class="sec-tag">// What We Sell</span>
-      <h2 class="sec-title" id="srv-heading">Strike Hub Services</h2>
-      <p class="sec-sub" id="srv-sub">Message us on WhatsApp with what you want.</p>
+  <section id="services" class="glide-in">
+    <div class="sec-title-wrap">
+      <span class="sec-kicker">// What Strike Hub Sells</span>
+      <h2 class="sec-heading" id="ui-srv-title">Services & Accounts</h2>
+      <p class="sec-desc" id="ui-srv-desc">Tap any option below to open WhatsApp with your message ready.</p>
     </div>
-    <div class="services-grid" id="services-grid"></div>
+    <div class="services-list" id="services-list"></div>
   </section>
 
-  <section id="vault">
-    <div class="sec-head reveal-item" style="animation-delay: 0.64s;">
-      <span class="sec-tag">// Gun & Skin Preview</span>
-      <h2 class="sec-title" id="vault-heading">Sample Guns & Skins</h2>
-      <p class="sec-sub" id="vault-sub">Tap any image to view full size or tap "Ask For This" to message on WhatsApp.</p>
+  <section id="vault" class="glide-in">
+    <div class="sec-title-wrap">
+      <span class="sec-kicker">// Guns & Skins Preview</span>
+      <h2 class="sec-heading" id="ui-vault-title">Sample Guns & Skins</h2>
+      <p class="sec-desc" id="ui-vault-desc">Showing top picks first—tap "See More" to view all 15, or tap "Ask For This" to message on WhatsApp.</p>
     </div>
 
-    <div class="filter-row reveal-item" style="animation-delay: 0.7s;">
-      <button class="filter-chip active" data-filter="all" id="f-all">All (15)</button>
-      <button class="filter-chip" data-filter="skins" id="f-skins">Skins</button>
-      <button class="filter-chip" data-filter="guns" id="f-guns">Guns</button>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all" id="f-all">All (15)</button>
+      <button type="button" class="filter-btn" data-filter="skins" id="f-skins">Skins</button>
+      <button type="button" class="filter-btn" data-filter="guns" id="f-guns">Guns</button>
     </div>
 
-    <div class="vault-grid" id="vault-grid"></div>
-  </section>
+    <div class="gallery-grid" id="gallery-grid"></div>
 
-  <section>
-    <div class="cta-box reveal-item" style="animation-delay: 0.76s;">
-      <h3 id="cta-heading">Want a Blood Strike Account?</h3>
-      <p id="cta-sub">Tap below to chat directly with Strike Hub Services on WhatsApp.</p>
-      <a href="#" id="cta-wa" target="_blank" class="btn-main">WhatsApp +234 704 961 5914</a>
+    <div class="see-more-wrap" id="see-more-wrap">
+      <button type="button" class="see-more-btn" id="see-more-btn">See More Photos ↓</button>
     </div>
   </section>
 
-  <div class="lightbox" id="lightbox">
-    <div class="lb-top">
-      <span class="lb-num" id="lb-num">01 / 15</span>
-      <button class="lb-x" id="lb-x" aria-label="Close">✕</button>
-    </div>
-    <div class="lb-mid">
-      <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous">‹</button>
-      <img id="lb-img" src="" alt="Preview" />
-      <button class="lb-arrow lb-next" id="lb-next" aria-label="Next">›</button>
-    </div>
-    <div class="lb-bot">
-      <div class="lb-title" id="lb-title">Showcase</div>
-      <a href="#" id="lb-wa" target="_blank" class="lb-wa">Ask About This on WhatsApp</a>
-    </div>
-  </div>
-
-  <a href="#" id="float-wa" target="_blank" class="float-wa">WhatsApp</a>
-
-  <footer>
-    <p><strong id="ft-name">STRIKE HUB SERVICES</strong></p>
-    <p id="ft-phone" style="margin-top: 4px;">+234 704 961 5914</p>
-  </footer>
-
-  <script>
-    // =========================================================================
-    // TWEAK LABELS HERE — CHANGE ANY NAME, LABEL, OR PHOTO TITLE EASILY
-    // =========================================================================
-    const LABELS = {
-      waNumber: "2347049615914",
-      phoneDisplay: "+234 704 961 5914",
-      initials: "SH",
-      brandName: "STRIKE HUB",
-      brandSub: "SERVICES",
-      pill: "Blood Strike Account & Skin Hub",
-      heroHeading: 'Blood Strike <span>Guns & Skins</span>',
-      heroDesc: "Check out the guns, skins, and setups we supply. Tap any photo to inspect o
+  <section id="contact-us" class="glide-in">
+    <div class="contact-card">
+      <span class="sec-kicker">// Contact Us</span>
+      <h3 id="ui-contact
