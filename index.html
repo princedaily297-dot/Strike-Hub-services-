@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STRIKE HUB SERVICES — Blood Strike Accounts & Skins</title>
+  <title>STRIKE HUB SERVICES — Blood Strike Accounts, Skins & Top-Ups</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #05070e;
-      --card: rgba(17, 23, 42, 0.88);
-      --card-hi: rgba(25, 34, 62, 0.96);
-      --line: rgba(148, 163, 184, 0.18);
-      --cyan: #00f0ff;
-      --violet: #a855f7;
-      --amber: #facc15;
+      --bg: #050711;
+      --surface: #0e1426;
+      --surface-2: #151e38;
+      --border: rgba(56, 189, 248, 0.24);
+      --bright-cyan: #22d3ee;
+      --bright-pink: #fb7185;
+      --bright-gold: #facc15;
+      --bright-purple: #c084fc;
       --wa: #25d366;
-      --text: #ffffff;
-      --sub: #a5b4cf;
+      --text-pure: #ffffff;
+      --text-bright: #e2e8f0;
+      --text-soft: #94a3b8;
     }
 
     * {
@@ -35,140 +37,170 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-pure);
       min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.2) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, #05070e 0%, #090d1a 100%);
+        radial-gradient(circle at 10% 6%, rgba(34, 211, 238, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(251, 113, 133, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 65%, rgba(192, 132, 252, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #050711 0%, #090e1f 55%, #060914 100%);
     }
 
-    @keyframes swiftGlide {
-      from {
-        opacity: 0.25;
-        transform: translateY(14px);
+    @keyframes swiftSlowEntrance {
+      0% {
+        opacity: 0.35;
+        transform: translateY(16px);
       }
-      to {
+      100% {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    .glide-in {
-      animation: swiftGlide 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .anim-swift {
+      animation: swiftSlowEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* ================= TOP BAR ================= */
+    /* Interactive tap feedback on buttons/cards */
+    .tap-pop {
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .tap-pop:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= TOAST FEEDBACK ================= */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: linear-gradient(135deg, var(--bright-cyan), #3b82f6);
+      color: #04101c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.45);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= HEADER ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 7, 14, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      background: rgba(5, 7, 17, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
       padding: 12px 16px;
     }
 
-    .nav-inner {
-      max-width: 1160px;
+    .header-inner {
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand {
+    .brand-link {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
     }
 
-    .logo-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
-      color: #05070e;
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bright-cyan), var(--bright-pink));
+      color: #050711;
       font-family: 'Orbitron', sans-serif;
       font-weight: 900;
       font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
     }
 
-    .brand-name {
+    .brand-title {
       font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
       font-size: 0.96rem;
-      letter-spacing: 0.7px;
-      color: #fff;
+      font-weight: 900;
+      color: var(--text-pure);
+      letter-spacing: 0.6px;
       line-height: 1.1;
     }
 
-    .brand-tag {
-      font-size: 0.62rem;
+    .brand-sub {
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: var(--cyan);
+      color: var(--bright-gold);
       text-transform: uppercase;
     }
 
-    .nav-actions {
+    .top-nav-group {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .nav-contact {
-      color: #e2e8f0;
+    .nav-pill {
       text-decoration: none;
+      color: var(--text-pure);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 7px 11px;
+      padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--line);
     }
 
-    .nav-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--wa);
-      color: #04150a;
+    .nav-wa-btn {
       text-decoration: none;
+      color: #04160b;
+      background: var(--wa);
       font-size: 0.78rem;
       font-weight: 800;
       padding: 8px 14px;
       border-radius: 999px;
-      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.4);
     }
 
     /* ================= HERO ================= */
     .hero {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 36px 16px 24px;
       text-align: center;
     }
 
-    .badge-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(0, 240, 255, 0.16), rgba(168, 85, 247, 0.18));
-      border: 1px solid rgba(0, 240, 255, 0.38);
-      color: var(--cyan);
-      font-size: 0.7rem;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.2), rgba(251, 113, 133, 0.2));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--bright-cyan);
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -177,194 +209,284 @@
 
     .hero h2 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.85rem, 5.5vw, 3.1rem);
+      font-size: clamp(1.85rem, 5.6vw, 3.2rem);
       font-weight: 900;
       line-height: 1.12;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .hero h2 span {
-      background: linear-gradient(90deg, var(--cyan), var(--amber), var(--violet));
+      background: linear-gradient(90deg, var(--bright-cyan), var(--bright-gold), var(--bright-pink));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto 22px;
-      color: var(--sub);
-      font-size: 0.94rem;
-      line-height: 1.6;
+      color: var(--text-bright);
+      font-size: 0.96rem;
+      line-height: 1.62;
     }
 
-    .hero-cta-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
     }
 
-    .btn-glow {
-      background: linear-gradient(135deg, var(--cyan), #3b82f6);
-      color: #04101c;
+    .btn-primary-grad {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--bright-cyan), #38bdf8, var(--bright-purple));
+      color: #04101e;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       padding: 13px 22px;
       border-radius: 12px;
-      text-decoration: none;
-      box-shadow: 0 8px 26px rgba(0, 240, 255, 0.32);
+      box-shadow: 0 8px 26px rgba(34, 211, 238, 0.35);
     }
 
-    .btn-outline {
-      background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.88rem;
+    .btn-secondary-grad {
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.24), rgba(250, 204, 21, 0.16));
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: var(--text-pure);
+      font-weight: 800;
+      font-size: 0.9rem;
       padding: 13px 20px;
       border-radius: 12px;
-      text-decoration: none;
     }
 
-    /* ================= STATS ================= */
-    .stats-wrap {
-      max-width: 1060px;
-      margin: 8px auto 38px;
+    /* ================= HIGHLIGHTS ================= */
+    .highlights-wrap {
+      max-width: 1080px;
+      margin: 6px auto 38px;
       padding: 0 16px;
     }
 
-    .stats-bar {
+    .highlights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 15px 8px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      gap: 10px;
     }
 
-    .stat-box {
+    .hi-card {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 10px;
       text-align: center;
-      border-right: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .stat-box:last-child { border-right: none; }
-
-    .stat-box strong {
+    .hi-card strong {
       display: block;
       font-family: 'Orbitron', sans-serif;
       font-size: 1rem;
-      color: var(--cyan);
-      margin-bottom: 2px;
+      color: var(--bright-gold);
+      margin-bottom: 3px;
     }
 
-    .stat-box span {
-      font-size: 0.66rem;
-      color: var(--sub);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+    .hi-card span {
+      font-size: 0.68rem;
       font-weight: 700;
+      color: var(--text-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
 
     /* ================= SECTIONS ================= */
     section {
-      max-width: 1160px;
-      margin: 0 auto 48px;
+      max-width: 1180px;
+      margin: 0 auto 50px;
       padding: 0 16px;
     }
 
-    .sec-title-wrap {
+    .sec-header {
       margin-bottom: 18px;
     }
 
-    .sec-kicker {
+    .sec-eyebrow {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: var(--amber);
+      color: var(--bright-pink);
       text-transform: uppercase;
       display: block;
       margin-bottom: 4px;
     }
 
-    .sec-heading {
+    .sec-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 900;
-      color: #fff;
+      color: var(--text-pure);
     }
 
-    .sec-desc {
-      color: var(--sub);
-      font-size: 0.88rem;
+    .sec-sub {
+      color: var(--text-bright);
+      font-size: 0.9rem;
       margin-top: 4px;
+      line-height: 1.5;
     }
 
-    /* ================= SERVICES ================= */
-    .services-list {
+    /* ================= SERVICES & TOP-UPS ================= */
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    .service-box {
-      background: linear-gradient(160deg, rgba(24, 33, 58, 0.92), rgba(12, 16, 30, 0.95));
-      border: 1px solid rgba(0, 240, 255, 0.22);
+    .deal-card {
+      background: linear-gradient(165deg, rgba(25, 36, 68, 0.96), rgba(11, 16, 32, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.3);
       border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
-    .service-tag {
+    .deal-badge {
       display: inline-block;
       width: fit-content;
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(168, 85, 247, 0.22);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--bright-gold);
+      border: 1px solid rgba(250, 204, 21, 0.5);
       margin-bottom: 10px;
     }
 
-    .service-box h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      margin-bottom: 7px;
-      color: #fff;
+    .deal-badge.pink {
+      background: rgba(251, 113, 133, 0.2);
+      color: #fecdd3;
+      border-color: rgba(251, 113, 133, 0.55);
     }
 
-    .service-box p {
-      font-size: 0.84rem;
-      color: var(--sub);
-      line-height: 1.55;
+    .deal-badge.cyan {
+      background: rgba(34, 211, 238, 0.2);
+      color: #a5f3fc;
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    .deal-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem;
+      color: var(--text-pure);
+      margin-bottom: 8px;
+    }
+
+    .deal-card p {
+      color: var(--text-bright);
+      font-size: 0.86rem;
+      line-height: 1.56;
       margin-bottom: 16px;
     }
 
-    .service-wa-link {
+    .deal-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 11px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(37, 211, 102, 0.12));
-      border: 1px solid rgba(37, 211, 102, 0.55);
-      color: #4ade80;
-      font-size: 0.82rem;
-      font-weight: 800;
       text-decoration: none;
+      background: linear-gradient(135deg, var(--wa), #16a34a);
+      color: #04160b;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 11px 14px;
+      border-radius: 11px;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+    }
+
+    /* ================= INTERACTIVE ORDER BUILDER ================= */
+    .builder-box {
+      background: linear-gradient(155deg, rgba(24, 34, 64, 0.96), rgba(10, 15, 30, 0.98));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .builder-group {
+      margin-bottom: 16px;
+    }
+
+    .builder-label {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--bright-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .option-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-bright);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .opt-chip.selected {
+      background: linear-gradient(135deg, var(--bright-cyan), #38bdf8);
+      border-color: transparent;
+      color: #04101e;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+
+    .builder-input {
+      width: 100%;
+      background: #060914;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--text-pure);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 11px 14px;
+      border-radius: 11px;
+      outline: none;
+    }
+
+    .builder-input:focus {
+      border-color: var(--bright-gold);
+    }
+
+    .builder-send {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      background: var(--wa);
+      color: #04160b;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
     }
 
     /* ================= GALLERY + SEE MORE ================= */
-    .filter-bar {
+    .filter-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -372,59 +494,60 @@
       margin-bottom: 16px;
     }
 
-    .filter-btn {
-      background: var(--card);
-      border: 1px solid var(--line);
-      color: var(--sub);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-bright);
       font-weight: 700;
+      font-size: 0.8rem;
+      padding: 9px 16px;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--cyan), #3b82f6);
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--bright-pink), var(--bright-gold));
       border-color: transparent;
-      color: #04101c;
+      color: #060813;
+      font-weight: 800;
     }
 
-    .gallery-grid {
+    .showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     @media (min-width: 768px) {
-      .gallery-grid {
+      .showcase-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
       }
-      .photo-card.featured {
+      .item-card.wide {
         grid-column: span 2;
       }
     }
 
-    .photo-card {
+    .item-card {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      background: #101627;
-      border: 1px solid rgba(0, 240, 255, 0.24);
+      background: #10172b;
+      border: 1px solid rgba(34, 211, 238, 0.32);
       aspect-ratio: 16 / 10;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .photo-card img {
+    .item-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .photo-top {
+    .item-top {
       position: absolute;
       top: 8px;
       left: 8px;
@@ -435,10 +558,10 @@
       pointer-events: none;
     }
 
-    .chip-label {
-      background: rgba(5, 7, 14, 0.86);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--amber);
+    .item-tag {
+      background: rgba(5, 7, 17, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      color: var(--bright-gold);
       font-family: 'Orbitron', sans-serif;
       font-size: 0.6rem;
       font-weight: 800;
@@ -447,17 +570,17 @@
       text-transform: uppercase;
     }
 
-    .chip-label.gun-chip {
-      border-color: rgba(0, 240, 255, 0.6);
-      color: var(--cyan);
+    .item-tag.gun {
+      border-color: rgba(34, 211, 238, 0.7);
+      color: var(--bright-cyan);
     }
 
-    .expand-icon {
+    .zoom-sq {
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      background: rgba(5, 7, 14, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(5, 7, 17, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       font-size: 12px;
       display: flex;
@@ -465,34 +588,35 @@
       justify-content: center;
     }
 
-    .photo-bottom {
+    .item-bottom {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 26px 10px 9px;
-      background: linear-gradient(to top, rgba(4, 6, 12, 0.96) 20%, rgba(4, 6, 12, 0.55) 65%, transparent 100%);
+      padding: 28px 10px 9px;
+      background: linear-gradient(to top, rgba(4, 6, 14, 0.97) 22%, rgba(4, 6, 14, 0.6) 68%, transparent 100%);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 6px;
     }
 
-    .photo-title {
-      font-size: 0.75rem;
+    .item-name {
+      font-size: 0.76rem;
       font-weight: 800;
-      color: #fff;
+      color: var(--text-pure);
       display: block;
       line-height: 1.2;
     }
 
-    .photo-hint {
+    .item-sub {
       font-size: 0.62rem;
-      color: var(--sub);
+      color: var(--bright-cyan);
+      font-weight: 600;
       display: block;
     }
 
-    .ask-pill-btn {
+    .item-wa-chip {
       background: var(--wa);
-      color: #04150a;
+      color: #04160b;
       border: none;
       border-radius: 7px;
       padding: 6px 9px;
@@ -502,103 +626,97 @@
       cursor: pointer;
     }
 
-    .see-more-wrap {
+    .more-wrap {
       margin-top: 18px;
       text-align: center;
     }
 
-    .see-more-btn {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(0, 240, 255, 0.2));
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      color: #fff;
+    .more-btn {
+      background: linear-gradient(135deg, var(--bright-cyan), var(--bright-purple));
+      color: #050711;
+      border: none;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
+      font-weight: 900;
       padding: 12px 24px;
       border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 8px 22px rgba(192, 132, 252, 0.35);
     }
 
-    /* ================= CONTACT US SECTION ================= */
-    .contact-card {
-      background: linear-gradient(145deg, rgba(19, 27, 50, 0.95), rgba(10, 14, 26, 0.98));
-      border: 1px solid rgba(37, 211, 102, 0.42);
+    /* ================= CONTACT US ================= */
+    .contact-panel {
+      background: linear-gradient(155deg, rgba(22, 32, 62, 0.96), rgba(9, 13, 27, 0.98));
+      border: 1px solid rgba(37, 211, 102, 0.5);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 24px 18px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .contact-card h3 {
+    .contact-panel h3 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.26rem;
+      color: var(--text-pure);
       margin-bottom: 8px;
-      color: #fff;
     }
 
-    .contact-card p {
-      color: var(--sub);
-      font-size: 0.88rem;
-      max-width: 520px;
-      margin: 0 auto 18px;
+    .contact-panel p {
+      color: var(--text-bright);
+      font-size: 0.9rem;
+      max-width: 540px;
+      margin: 0 auto 16px;
       line-height: 1.6;
     }
 
-    .wa-number-box {
+    .phone-row {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(5, 7, 14, 0.8);
-      border: 1px solid var(--line);
+      background: #050711;
+      border: 1px solid rgba(34, 211, 238, 0.35);
       padding: 10px 16px;
       border-radius: 12px;
       margin-bottom: 16px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      color: var(--cyan);
-      font-weight: 800;
     }
 
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .phone-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--bright-gold);
+    }
+
+    .copy-pill {
+      background: linear-gradient(135deg, var(--bright-cyan), #38bdf8);
+      color: #04101e;
+      border: none;
+      font-weight: 800;
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    .contact-btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .wa-big-btn {
+    .contact-wa-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: var(--wa);
-      color: #04150a;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 13px 24px;
-      border-radius: 12px;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      background: var(--wa);
+      color: #04160b;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 13px 26px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
     }
 
     /* ================= LIGHTBOX ================= */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 12, 0.97);
+      background: rgba(4, 6, 14, 0.97);
       z-index: 1000;
       display: none;
       flex-direction: column;
@@ -608,7 +726,7 @@
 
     .lightbox.open { display: flex; }
 
-    .lb-head {
+    .lb-top {
       max-width: 1000px;
       width: 100%;
       margin: 0 auto;
@@ -617,10 +735,10 @@
       align-items: center;
     }
 
-    .lb-counter {
+    .lb-count {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.85rem;
-      color: var(--cyan);
+      color: var(--bright-cyan);
       font-weight: 800;
     }
 
@@ -628,14 +746,14 @@
       width: 36px;
       height: 36px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: #fff;
       font-size: 18px;
       cursor: pointer;
     }
 
-    .lb-body {
+    .lb-center {
       position: relative;
       flex: 1;
       max-width: 1050px;
@@ -646,23 +764,23 @@
       justify-content: center;
     }
 
-    .lb-body img {
+    .lb-center img {
       max-width: 100%;
       max-height: 70vh;
       border-radius: 14px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       object-fit: contain;
     }
 
-    .lb-nav {
+    .lb-step {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: #fff;
       font-size: 20px;
       cursor: pointer;
@@ -671,131 +789,507 @@
     .lb-prev { left: 6px; }
     .lb-next { right: 6px; }
 
-    .lb-foot {
+    .lb-bottom {
       max-width: 600px;
       width: 100%;
       margin: 0 auto;
       text-align: center;
     }
 
-    .lb-caption {
+    .lb-label {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-pure);
       margin-bottom: 10px;
     }
 
-    .lb-wa-link {
+    .lb-wa {
       display: block;
       width: 100%;
+      text-decoration: none;
+      background: var(--wa);
+      color: #04160b;
+      font-weight: 800;
+      font-size: 0.92rem;
       padding: 13px;
       border-radius: 12px;
-      background: var(--wa);
-      color: #04150a;
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
     }
 
-    /* ================= FLOAT WA & FOOTER ================= */
+    /* ================= FLOATING WA & FOOTER ================= */
     .float-wa {
       position: fixed;
       bottom: 16px;
       right: 16px;
       z-index: 90;
-      background: var(--wa);
-      color: #04150a;
-      padding: 12px 17px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.82rem;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.4);
+      background: var(--wa);
+      color: #04160b;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
     }
 
     footer {
       text-align: center;
-      padding: 24px 16px 80px;
-      border-top: 1px solid var(--line);
-      color: var(--sub);
-      font-size: 0.78rem;
+      padding: 24px 16px 82px;
+      border-top: 1px solid var(--border);
+      color: var(--text-bright);
+      font-size: 0.8rem;
     }
   </style>
 </head>
 <body>
 
-  <header class="glide-in">
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        <div class="logo-box" id="ui-initials">SH</div>
+  <div class="toast" id="toast">Ready</div>
+
+  <header class="anim-swift">
+    <div class="header-inner">
+      <a href="#" class="brand-link tap-pop">
+        <div class="brand-mark" id="ui-initials">SH</div>
         <div>
-          <div class="brand-name" id="ui-brand">STRIKE HUB</div>
-          <div class="brand-tag" id="ui-sub">SERVICES</div>
+          <div class="brand-title" id="ui-brand">STRIKE HUB</div>
+          <div class="brand-sub" id="ui-sub">SERVICES</div>
         </div>
       </a>
-      <div class="nav-actions">
-        <a href="#contact-us" class="nav-contact">Contact</a>
-        <a href="#" id="nav-wa" class="nav-wa">WhatsApp</a>
+      <div class="top-nav-group">
+        <a href="#contact-us" class="nav-pill tap-pop">Contact</a>
+        <a href="#" id="nav-wa" class="nav-wa-btn tap-pop">WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <div class="hero glide-in">
-    <div class="badge-top" id="ui-pill">Blood Strike Accounts & Customizer</div>
-    <h2 id="ui-hero-title">Blood Strike <span>Guns & Skins</span></h2>
-    <p id="ui-hero-desc">See the guns, skins, and setups we supply. Tap any photo to inspect or message Strike Hub Services directly on WhatsApp.</p>
-    <div class="hero-cta-row">
-      <a href="#" id="hero-wa" class="btn-glow">Chat on WhatsApp</a>
-      <a href="#vault" class="btn-outline">See Showcase ↓</a>
+  <div class="hero anim-swift">
+    <div class="hero-tag" id="ui-hero-tag">Blood Strike Accounts • Skins • Top-Ups</div>
+    <h2 id="ui-hero-h2">Blood Strike <span>Guns, Skins & Top-Ups</span></h2>
+    <p id="ui-hero-p">Browse our sample guns and skins, grab a top-up deal, or build your request in seconds and message Strike Hub Services straight on WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#" id="hero-wa" class="btn-primary-grad tap-pop">Message on WhatsApp</a>
+      <a href="#topups" class="btn-secondary-grad tap-pop">Top-Up Deals ⚡</a>
     </div>
   </div>
 
-  <div class="stats-wrap glide-in">
-    <div class="stats-bar">
-      <div class="stat-box">
-        <strong id="ui-s1v">100%</strong>
-        <span id="ui-s1l">Verified Deals</span>
+  <div class="highlights-wrap anim-swift">
+    <div class="highlights-grid">
+      <div class="hi-card">
+        <strong id="ui-h1v">100%</strong>
+        <span id="ui-h1l">Direct Deals</span>
       </div>
-      <div class="stat-box">
-        <strong id="ui-s2v">FAST</strong>
-        <span id="ui-s2l">Quick Response</span>
+      <div class="hi-card">
+        <strong id="ui-h2v">TOP-UP</strong>
+        <span id="ui-h2l">& Accounts</span>
       </div>
-      <div class="stat-box">
-        <strong id="ui-s3v">CUSTOM</strong>
-        <span id="ui-s3l">Skin Matching</span>
+      <div class="hi-card">
+        <strong id="ui-h3v">CUSTOM</strong>
+        <span id="ui-h3l">Skin Requests</span>
       </div>
     </div>
   </div>
 
-  <section id="services" class="glide-in">
-    <div class="sec-title-wrap">
-      <span class="sec-kicker">// What Strike Hub Sells</span>
-      <h2 class="sec-heading" id="ui-srv-title">Services & Accounts</h2>
-      <p class="sec-desc" id="ui-srv-desc">Tap any option below to open WhatsApp with your message ready.</p>
+  <section id="topups" class="anim-swift">
+    <div class="sec-header">
+      <span class="sec-eyebrow">// Accounts & Top-Up Deals</span>
+      <h2 class="sec-title" id="ui-deals-title">What Strike Hub Offers</h2>
+      <p class="sec-sub" id="ui-deals-sub">Tap any deal card below to open WhatsApp with that exact service pre-filled.</p>
     </div>
-    <div class="services-list" id="services-list"></div>
+    <div class="cards-grid" id="deals-grid"></div>
   </section>
 
-  <section id="vault" class="glide-in">
-    <div class="sec-title-wrap">
-      <span class="sec-kicker">// Guns & Skins Preview</span>
-      <h2 class="sec-heading" id="ui-vault-title">Sample Guns & Skins</h2>
-      <p class="sec-desc" id="ui-vault-desc">Showing top picks first—tap "See More" to view all 15, or tap "Ask For This" to message on WhatsApp.</p>
+  <section id="quick-order" class="anim-swift">
+    <div class="sec-header">
+      <span class="sec-eyebrow">// Quick Request Builder</span>
+      <h2 class="sec-title" id="ui-build-title">Tell Us What You Want</h2>
+      <p class="sec-sub" id="ui-build-sub">Tap your options below and hit Send to WhatsApp.</p>
     </div>
-
-    <div class="filter-bar">
-      <button type="button" class="filter-btn active" data-filter="all" id="f-all">All (15)</button>
-      <button type="button" class="filter-btn" data-filter="skins" id="f-skins">Skins</button>
-      <button type="button" class="filter-btn" data-filter="guns" id="f-guns">Guns</button>
-    </div>
-
-    <div class="gallery-grid" id="gallery-grid"></div>
-
-    <div class="see-more-wrap" id="see-more-wrap">
-      <button type="button" class="see-more-btn" id="see-more-btn">See More Photos ↓</button>
+    <div class="builder-box">
+      <div class="builder-group">
+        <span class="builder-label">1. Select Service</span>
+        <div class="option-chips" id="service-chips"></div>
+      </div>
+      <div class="builder-group">
+        <span class="builder-label">2. Budget or Notes (Optional)</span>
+        <input type="text" id="order-notes" class="builder-input" placeholder="e.g. Looking for specific skin or budget amount..." />
+      </div>
+      <a href="#" id="builder-wa-btn" class="builder-send tap-pop">Send Order Request on WhatsApp →</a>
     </div>
   </section>
 
-  <section id="contact-us" class="glide-in">
-    <div class="contact-card">
-      <span class="sec-kicker">// Contact Us</span>
-      <h3 id="ui-contact
+  <section id="vault" class="anim-swift">
+    <div class="sec-header">
+      <span class="sec-eyebrow">// Guns & Skins Showcase</span>
+      <h2 class="sec-title" id="ui-vault-title">Sample Guns & Skins</h2>
+      <p class="sec-sub" id="ui-vault-sub">Showing top picks first—tap "See More" for all 15, or tap "Ask For This" to message on WhatsApp.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="tab-btn active tap-pop" data-filter="all" id="tab-all">All (15)</button>
+      <button type="button" class="tab-btn tap-pop" data-filter="skins" id="tab-skins">Skins</button>
+      <button type="button" class="tab-btn tap-pop" data-filter="guns" id="tab-guns">Guns</button>
+    </div>
+
+    <div class="showcase-grid" id="showcase-grid"></div>
+
+    <div class="more-wrap" id="more-wrap">
+      <button type="button" class="more-btn tap-pop" id="more-btn">See More ↓</button>
+    </div>
+  </section>
+
+  <section id="contact-us" class="anim-swift">
+    <div class="contact-panel">
+      <span class="sec-eyebrow">// Contact Us</span>
+      <h3 id="ui-contact-title">Chat With Strike Hub Services</h3>
+      <p id="ui-contact-sub">Ready to buy an account, top up, or ask about a gun/skin you saw? Tap the WhatsApp button below or copy the number.</p>
+      <div class="phone-row">
+        <span class="phone-val" id="ui-phone">+234 704 961 5914</span>
+        <button type="button" class="copy-pill tap-pop" id="copy-btn">Copy</button>
+      </div>
+      <div>
+        <a href="#" id="contact-wa" class="contact-wa-cta tap-pop">Open WhatsApp Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-top">
+      <span class="lb-count" id="lb-count">01 / 15</span>
+      <button type="button" class="lb-close tap-pop" id="lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="lb-center">
+      <button type="button" class="lb-step lb-prev tap-pop" id="lb-prev" aria-label="Previous">‹</button>
+      <img id="lb-img" src="" alt="Showcase Image" />
+      <button type="button" class="lb-step lb-next tap-pop" id="lb-next" aria-label="Next">›</button>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-label" id="lb-label">Showcase</div>
+      <a href="#" id="lb-wa" class="lb-wa tap-pop">Ask About This on WhatsApp</a>
+    </div>
+  </div>
+
+  <a href="#" id="float-wa" class="float-wa tap-pop">WhatsApp</a>
+
+  <footer>
+    <p><strong id="ui-ft-brand">STRIKE HUB SERVICES</strong></p>
+    <p id="ui-ft-phone" style="margin-top: 4px;">WhatsApp: +234 704 961 5914</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // TWEAK LABELS HERE — CHANGE ANY NAME, TAG, DEAL, OR PHOTO LABEL EASILY
+    // =========================================================================
+    const CONFIG = {
+      waNumber: "2347049615914",
+      phoneDisplay: "+234 704 961 5914",
+      initials: "SH",
+      brand: "STRIKE HUB",
+      sub: "SERVICES",
+      heroTag: "Blood Strike Accounts • Skins • Top-Ups",
+      heroH2: 'Blood Strike <span>Guns, Skins & Top-Ups</span>',
+      heroP: "Browse our sample guns and skins, grab a top-up deal, or build your request in seconds and message Strike Hub Services straight on WhatsApp.",
+      h1v: "100%", h1l: "Direct Deals",
+      h2v: "TOP-UP", h2l: "& Accounts",
+      h3v: "CUSTOM", h3l: "Skin Requests",
+      dealsTitle: "What Strike Hub Offers",
+      dealsSub: "Tap any deal card below to open WhatsApp with that exact service pre-filled.",
+      buildTitle: "Tell Us What You Want",
+      buildSub: "Tap your options below and hit Send to WhatsApp.",
+      vaultTitle: "Sample Guns & Skins",
+      vaultSub: "Showing top picks first—tap 'See More' for all 15, or tap 'Ask For This' to message on WhatsApp.",
+      tabAll: "All (15)",
+      tabSkins: "Skins",
+      tabGuns: "Guns",
+      contactTitle: "Chat With Strike Hub Services",
+      contactSub: "Ready to buy an account, top up, or ask about a gun/skin you saw? Tap the WhatsApp button below or copy the number.",
+      askLabel: "Ask For This",
+      inspectLabel: "Tap to view",
+      lbBtnLabel: "Ask About This on WhatsApp",
+      initialVisible: 6
+    };
+
+    const DEALS = [
+      {
+        badge: "Accounts",
+        badgeClass: "cyan",
+        title: "Blood Strike Accounts",
+        desc: "Accounts with skins, guns, and setups. Message us to see what is available right now.",
+        btn: "Get Account on WhatsApp →",
+        msg: "Hello Strike Hub Services! I want to buy a Blood Strike account."
+      },
+      {
+        badge: "Top-Up Deals",
+        badgeClass: "",
+        title: "Gold & Top-Up Deals",
+        desc: "Fast Blood Strike top-up assistance and bundle options—ask for current rates and availability.",
+        btn: "Check Top-Up Deals →",
+        msg: "Hello Strike Hub Services! I want to check Blood Strike top-up deals and prices."
+      },
+      {
+        badge: "Customizer",
+        badgeClass: "pink",
+        title: "Custom Gun & Skin Requests",
+        desc: "Spotted a gun or skin in our showcase below? Tell us what you're hunting for.",
+        btn: "Request Gun / Skin →",
+        msg: "Hello Strike Hub Services! I am looking for a specific gun or skin from your showcase."
+      }
+    ];
+
+    const ORDER_OPTIONS = [
+      "Blood Strike Account",
+      "Top-Up Deal",
+      "Specific Gun / Skin",
+      "Budget Account"
+    ];
+
+    // Edit any `title` or `tag` below to match the exact gun/skin name!
+    // `category`: "skins" or "guns" | `wide`: true makes a wider card on desktop
+    const SHOWCASE_ITEMS = [
+      { url: "https://i.ibb.co/VdwPKcS/IMG-20261127-WA0605.jpg", title: "Skin Showcase #01", tag: "SKIN", category: "skins", wide: true },
+      { url: "https://i.ibb.co/cX8qsRT3/IMG-20261127-WA0604.jpg", title: "Skin Showcase #02", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/FkMSJbSF/IMG-20261127-WA0601.jpg", title: "Gun Showcase #03", tag: "GUN", category: "guns", wide: false },
+      { url: "https://i.ibb.co/7NkVhqFR/IMG-20261127-WA0600.jpg", title: "Skin Showcase #04", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/SwL5cpJK/IMG-20261127-WA0602.jpg", title: "Gun Showcase #05", tag: "GUN", category: "guns", wide: false },
+      { url: "https://i.ibb.co/twWmYZZP/IMG-20261127-WA0599.jpg", title: "Skin Showcase #06", tag: "SKIN", category: "skins", wide: true },
+      { url: "https://i.ibb.co/jvbPzhrF/IMG-20261127-WA0603.jpg", title: "Gun Showcase #07", tag: "GUN", category: "guns", wide: false },
+      { url: "https://i.ibb.co/KjG1vbsp/IMG-20261127-WA0593.jpg", title: "Skin Showcase #08", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/GvV8Cy1C/IMG-20261127-WA0595.jpg", title: "Gun Showcase #09", tag: "GUN", category: "guns", wide: false },
+      { url: "https://i.ibb.co/NgYGSLmt/IMG-20261127-WA0597.jpg", title: "Skin Showcase #10", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/kVk1gr10/IMG-20261127-WA0591.jpg", title: "Gun Showcase #11", tag: "GUN", category: "guns", wide: false },
+      { url: "https://i.ibb.co/Ld2rHnqp/IMG-20261127-WA0594.jpg", title: "Gun Showcase #12", tag: "GUN", category: "guns", wide: true },
+      { url: "https://i.ibb.co/B5xqNPQh/IMG-20261127-WA0596.jpg", title: "Skin Showcase #13", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/fzgV130d/IMG-20261127-WA0598.jpg", title: "Skin Showcase #14", tag: "SKIN", category: "skins", wide: false },
+      { url: "https://i.ibb.co/39NxbDbt/IMG-20261127-WA0592.jpg", title: "Gun Showcase #15", tag: "GUN", category: "guns", wide: false }
+    ];
+    // =========================================================================
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+    }
+
+    function waHref(message) {
+      return `https://api.whatsapp.com/send?phone=${CONFIG.waNumber}&text=${encodeURIComponent(message)}`;
+    }
+
+    // Bind Config Labels
+    document.getElementById('ui-initials').textContent = CONFIG.initials;
+    document.getElementById('ui-brand').textContent = CONFIG.brand;
+    document.getElementById('ui-sub').textContent = CONFIG.sub;
+    document.getElementById('ui-hero-tag').textContent = CONFIG.heroTag;
+    document.getElementById('ui-hero-h2').innerHTML = CONFIG.heroH2;
+    document.getElementById('ui-hero-p').textContent = CONFIG.heroP;
+    document.getElementById('ui-h1v').textContent = CONFIG.h1v;
+    document.getElementById('ui-h1l').textContent = CONFIG.h1l;
+    document.getElementById('ui-h2v').textContent = CONFIG.h2v;
+    document.getElementById('ui-h2l').textContent = CONFIG.h2l;
+    document.getElementById('ui-h3v').textContent = CONFIG.h3v;
+    document.getElementById('ui-h3l').textContent = CONFIG.h3l;
+    document.getElementById('ui-deals-title').textContent = CONFIG.dealsTitle;
+    document.getElementById('ui-deals-sub').textContent = CONFIG.dealsSub;
+    document.getElementById('ui-build-title').textContent = CONFIG.buildTitle;
+    document.getElementById('ui-build-sub').textContent = CONFIG.buildSub;
+    document.getElementById('ui-vault-title').textContent = CONFIG.vaultTitle;
+    document.getElementById('ui-vault-sub').textContent = CONFIG.vaultSub;
+    document.getElementById('tab-all').textContent = CONFIG.tabAll;
+    document.getElementById('tab-skins').textContent = CONFIG.tabSkins;
+    document.getElementById('tab-guns').textContent = CONFIG.tabGuns;
+    document.getElementById('ui-contact-title').textContent = CONFIG.contactTitle;
+    document.getElementById('ui-contact-sub').textContent = CONFIG.contactSub;
+    document.getElementById('ui-phone').textContent = CONFIG.phoneDisplay;
+    document.getElementById('lb-wa').textContent = CONFIG.lbBtnLabel;
+    document.getElementById('ui-ft-brand').textContent = `${CONFIG.brand} ${CONFIG.sub}`;
+    document.getElementById('ui-ft-phone').textContent = `WhatsApp: ${CONFIG.phoneDisplay}`;
+
+    const baseHello = `Hello ${CONFIG.brand} ${CONFIG.sub}! I want to check Blood Strike accounts & deals.`;
+    const directWa = waHref(baseHello);
+    document.getElementById('nav-wa').href = directWa;
+    document.getElementById('hero-wa').href = directWa;
+    document.getElementById('contact-wa').href = directWa;
+    document.getElementById('float-wa').href = directWa;
+
+    // Render Deals & Top-Ups
+    const dealsGrid = document.getElementById('deals-grid');
+    DEALS.forEach((d) => {
+      const card = document.createElement('div');
+      card.className = 'deal-card';
+      card.innerHTML = `
+        <div>
+          <span class="deal-badge ${d.badgeClass}">${d.badge}</span>
+          <h3>${d.title}</h3>
+          <p>${d.desc}</p>
+        </div>
+        <a href="${waHref(d.msg)}" class="deal-btn tap-pop">${d.btn}</a>
+      `;
+      dealsGrid.appendChild(card);
+    });
+
+    // Quick Request Builder
+    let chosenService = ORDER_OPTIONS[0];
+    const chipsContainer = document.getElementById('service-chips');
+    const notesInput = document.getElementById('order-notes');
+    const builderBtn = document.getElementById('builder-wa-btn');
+
+    function syncBuilderLink() {
+      const note = notesInput.value.trim();
+      const extra = note ? ` Details/Budget: ${note}.` : "";
+      builderBtn.href = waHref(`Hello ${CONFIG.brand} ${CONFIG.sub}! I am interested in: *${chosenService}*.${extra}`);
+    }
+
+    ORDER_OPTIONS.forEach((opt, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `opt-chip tap-pop ${index === 0 ? 'selected' : ''}`;
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.opt-chip').forEach((c) => c.classList.remove('selected'));
+        btn.classList.add('selected');
+        chosenService = opt;
+        syncBuilderLink();
+        showToast(`Selected: ${opt}`);
+      });
+      chipsContainer.appendChild(btn);
+    });
+
+    notesInput.addEventListener('input', syncBuilderLink);
+    syncBuilderLink();
+
+    // Copy Phone Number
+    document.getElementById('copy-btn').addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONFIG.waNumber).catch(() => {});
+      }
+      this.textContent = "Copied";
+      showToast(`Copied ${CONFIG.phoneDisplay}`);
+      setTimeout(() => { this.textContent = "Copy"; }, 1500);
+    });
+
+    // Gallery + See More
+    const showcaseGrid = document.getElementById('showcase-grid');
+    const moreBtn = document.getElementById('more-btn');
+    const moreWrap = document.getElementById('more-wrap');
+
+    let activeTab = 'all';
+    let showAllItems = false;
+    let visibleList = [];
+    let currentIdx = 0;
+
+    function itemWaUrl(item) {
+      return waHref(`Hello ${CONFIG.brand} ${CONFIG.sub}! I saw *${item.title}* (${item.url}). Do you have this available?`);
+    }
+
+    function renderShowcase() {
+      const filtered = activeTab === 'all'
+        ? SHOWCASE_ITEMS
+        : SHOWCASE_ITEMS.filter((x) => x.category === activeTab);
+
+      const countToShow = showAllItems ? filtered.length : CONFIG.initialVisible;
+      visibleList = filtered.slice(0, countToShow);
+      showcaseGrid.innerHTML = '';
+
+      visibleList.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = `item-card tap-pop ${item.wide && activeTab === 'all' ? 'wide' : ''}`;
+        const isGun = item.category === 'guns';
+
+        card.innerHTML = `
+          <img src="${item.url}" alt="${item.title}" />
+          <div class="item-top">
+            <span class="item-tag ${isGun ? 'gun' : ''}">${item.tag}</span>
+            <span class="zoom-sq">⤢</span>
+          </div>
+          <div class="item-bottom">
+            <div>
+              <span class="item-name">${item.title}</span>
+              <span class="item-sub">${CONFIG.inspectLabel}</span>
+            </div>
+            <button type="button" class="item-wa-chip tap-pop">${CONFIG.askLabel}</button>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.classList.contains('item-wa-chip')) {
+            e.stopPropagation();
+            showToast(`Opening WhatsApp for ${item.title}...`);
+            window.location.href = itemWaUrl(item);
+            return;
+          }
+          openLb(idx);
+        });
+
+        showcaseGrid.appendChild(card);
+      });
+
+      if (filtered.length > CONFIG.initialVisible) {
+        moreWrap.style.display = 'block';
+        const left = filtered.length - CONFIG.initialVisible;
+        moreBtn.textContent = showAllItems ? "Show Less ↑" : `See More (${left} more) ↓`;
+      } else {
+        moreWrap.style.display = 'none';
+      }
+    }
+
+    moreBtn.addEventListener('click', () => {
+      showAllItems = !showAllItems;
+      renderShowcase();
+      showToast(showAllItems ? "Showing all items" : "Showing top picks");
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.filter;
+        showAllItems = false;
+        renderShowcase();
+        showToast(`Filter: ${btn.textContent}`);
+      });
+    });
+
+    // Lightbox
+    const lbModal = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCount = document.getElementById('lb-count');
+    const lbLabel = document.getElementById('lb-label');
+    const lbWa = document.getElementById('lb-wa');
+
+    function syncLb() {
+      const it = visibleList[currentIdx];
+      if (!it) return;
+      lbImg.src = it.url;
+      lbCount.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(visibleList.length).padStart(2, '0')}`;
+      lbLabel.textContent = `${it.title} — ${it.tag}`;
+      lbWa.href = itemWaUrl(it);
+    }
+
+    function openLb(idx) {
+      currentIdx = idx;
+      syncLb();
+      lbModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLb() {
+      lbModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentIdx = (currentIdx - 1 + visibleList.length) % visibleList.length;
+      syncLb();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentIdx = (currentIdx + 1) % visibleList.length;
+      syncLb();
+    });
+    lbModal.addEventListener('click', (e) => {
+      if (e.target === lbModal) closeLb();
+    });
+
+    renderShowcase();
+  </script>
+</body>
+</html>
