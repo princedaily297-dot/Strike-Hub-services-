@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-dark: #07080c;
-      --bg-card: rgba(16, 19, 28, 0.72);
+      --bg-card: rgba(16, 19, 28, 0.75);
       --glass-border: rgba(255, 255, 255, 0.09);
       --primary: #ff2a4b;
       --primary-glow: rgba(255, 42, 75, 0.45);
@@ -37,20 +37,19 @@
       color: var(--text-main);
       overflow-x: hidden;
       min-height: 100vh;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(255, 42, 75, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 45%, rgba(255, 184, 0, 0.08) 0%, transparent 45%),
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 75, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 45%, rgba(255, 184, 0, 0.09) 0%, transparent 45%),
         linear-gradient(180deg, #07080c 0%, #0c0f17 100%);
     }
 
-    /* Tactical Grid Overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
       background-size: 36px 36px;
       pointer-events: none;
       z-index: 0;
@@ -66,7 +65,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      cursor: pointer;
     }
 
     #splash-screen.hidden {
@@ -77,12 +77,12 @@
 
     .orbital-loader {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .orbit-ring {
@@ -92,7 +92,7 @@
       border: 2px solid transparent;
       border-top-color: var(--primary);
       border-right-color: var(--accent-gold);
-      animation: spin 1.1s linear infinite;
+      animation: spin 1s linear infinite;
     }
 
     .orbit-ring-inner {
@@ -102,7 +102,7 @@
       border: 2px solid transparent;
       border-bottom-color: var(--primary);
       border-left-color: rgba(255, 255, 255, 0.4);
-      animation: spinReverse 0.85s linear infinite;
+      animation: spinReverse 0.8s linear infinite;
     }
 
     .orbit-core {
@@ -127,7 +127,7 @@
 
     .splash-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -137,26 +137,22 @@
     }
 
     .splash-sub {
-      font-size: 0.72rem;
-      letter-spacing: 2.5px;
+      font-size: 0.7rem;
+      letter-spacing: 2.2px;
       color: var(--text-muted);
       margin-top: 6px;
       text-transform: uppercase;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinReverse {
-      to { transform: rotate(-360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
 
     /* ================= NAVBAR ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 8, 12, 0.78);
+      background: rgba(7, 8, 12, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--glass-border);
@@ -195,7 +191,7 @@
 
     .brand-text h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
       letter-spacing: 1px;
       color: #fff;
@@ -203,7 +199,7 @@
     }
 
     .brand-text span {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       letter-spacing: 2px;
       color: var(--primary);
       font-weight: 700;
@@ -229,16 +225,15 @@
     .nav-cta:hover {
       background: var(--whatsapp);
       color: #05140a;
-      box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
     }
 
-    /* ================= HERO SECTION ================= */
+    /* ================= HERO ================= */
     .hero {
       position: relative;
       z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 46px 20px 36px;
+      padding: 44px 20px 32px;
       text-align: center;
     }
 
@@ -250,12 +245,12 @@
       border: 1px solid rgba(255, 42, 75, 0.35);
       padding: 6px 14px;
       border-radius: 99px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #ff6b81;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pulse-dot {
@@ -274,10 +269,9 @@
 
     .hero h2 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.85rem, 5vw, 3.2rem);
+      font-size: clamp(1.8rem, 5vw, 3.1rem);
       font-weight: 900;
       line-height: 1.15;
-      letter-spacing: 0.5px;
       margin-bottom: 14px;
       text-transform: uppercase;
     }
@@ -290,9 +284,9 @@
 
     .hero p {
       max-width: 620px;
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.6;
     }
 
@@ -311,17 +305,14 @@
       color: #fff;
       font-weight: 700;
       font-size: 0.9rem;
-      padding: 14px 26px;
+      padding: 14px 24px;
       border-radius: 12px;
       text-decoration: none;
       box-shadow: 0 10px 28px var(--primary-glow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(255, 42, 75, 0.6);
-    }
+    .btn-primary:hover { transform: translateY(-2px); }
 
     .btn-secondary {
       display: inline-flex;
@@ -333,35 +324,29 @@
       color: #fff;
       font-weight: 600;
       font-size: 0.9rem;
-      padding: 14px 24px;
+      padding: 14px 22px;
       border-radius: 12px;
       text-decoration: none;
-      transition: all 0.2s ease;
     }
 
-    .btn-secondary:hover {
-      border-color: rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* ================= STATS STRIP ================= */
+    /* ================= STATS ================= */
     .trust-strip {
       position: relative;
       z-index: 1;
       max-width: 1100px;
-      margin: 10px auto 46px;
+      margin: 8px auto 44px;
       padding: 0 20px;
     }
 
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
       background: var(--bg-card);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(16px);
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 16px 12px;
     }
 
     .trust-item {
@@ -369,23 +354,21 @@
       border-right: 1px solid var(--glass-border);
     }
 
-    .trust-item:last-child {
-      border-right: none;
-    }
+    .trust-item:last-child { border-right: none; }
 
     .trust-item strong {
       display: block;
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #fff;
       margin-bottom: 3px;
     }
 
     .trust-item span {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
     }
 
     /* ================= SECTIONS ================= */
@@ -393,20 +376,20 @@
       position: relative;
       z-index: 1;
       max-width: 1200px;
-      margin: 0 auto 64px;
+      margin: 0 auto 60px;
       padding: 0 20px;
     }
 
     .section-header {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 24px;
+      gap: 5px;
+      margin-bottom: 22px;
     }
 
     .section-tag {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 2px;
       color: var(--accent-gold);
@@ -415,7 +398,7 @@
 
     .section-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: #fff;
     }
@@ -425,7 +408,7 @@
       font-size: 0.88rem;
     }
 
-    /* ================= WHAT WE OFFER CARDS ================= */
+    /* ================= SERVICES ================= */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -454,7 +437,7 @@
       width: fit-content;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -466,7 +449,7 @@
 
     .service-card h3 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 8px;
       color: #fff;
     }
@@ -501,21 +484,13 @@
       color: #041309;
     }
 
-    /* ================= TACTICAL BENTO SHOWCASE GALLERY ================= */
-    .gallery-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
+    /* ================= BENTO SHOWCASE GALLERY ================= */
     .filter-pills {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
     }
 
     .filter-btn {
@@ -538,7 +513,6 @@
       box-shadow: 0 4px 16px var(--primary-glow);
     }
 
-    /* Bento Grid Layout for Pro Visual Rhythm */
     .arsenal-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -550,7 +524,6 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
       }
-      /* Featured wide cards so the layout isn't a boring uniform grid */
       .arsenal-card.featured {
         grid-column: span 2;
       }
@@ -564,14 +537,13 @@
       border: 1px solid var(--glass-border);
       aspect-ratio: 16 / 10;
       cursor: pointer;
-      group: true;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .arsenal-card:hover {
       transform: translateY(-3px);
       border-color: rgba(255, 42, 75, 0.6);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 42, 75, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
 
     .arsenal-card img {
@@ -582,11 +554,8 @@
       transition: transform 0.5s ease;
     }
 
-    .arsenal-card:hover img {
-      transform: scale(1.06);
-    }
+    .arsenal-card:hover img { transform: scale(1.06); }
 
-    /* Sleek HUD Overlay on each Weapon/Skin Card */
     .card-hud-top {
       position: absolute;
       top: 10px;
@@ -599,31 +568,31 @@
     }
 
     .rarity-tag {
-      background: rgba(7, 8, 12, 0.78);
+      background: rgba(7, 8, 12, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 184, 0, 0.45);
       color: var(--accent-gold);
       font-family: 'Orbitron', sans-serif;
       font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       padding: 4px 8px;
       border-radius: 6px;
       text-transform: uppercase;
     }
 
     .rarity-tag.mythic {
-      border-color: rgba(255, 42, 75, 0.6);
-      color: #ff5c77;
+      border-color: rgba(255, 42, 75, 0.65);
+      color: #ff647e;
     }
 
     .inspect-icon {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: rgba(7, 8, 12, 0.78);
+      background: rgba(7, 8, 12, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -635,7 +604,7 @@
       position: absolute;
       inset: auto 0 0 0;
       padding: 28px 12px 10px;
-      background: linear-gradient(to top, rgba(5, 6, 10, 0.95) 15%, rgba(5, 6, 10, 0.5) 65%, transparent 100%);
+      background: linear-gradient(to top, rgba(5, 6, 10, 0.96) 15%, rgba(5, 6, 10, 0.52) 65%, transparent 100%);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -646,12 +615,12 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: #fff;
-      letter-spacing: 0.3px;
+      display: block;
     }
 
     .card-hud-bottom small {
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
     }
 
@@ -660,18 +629,18 @@
       color: #fff;
       border: none;
       border-radius: 7px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 0.68rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    /* ================= FULLSCREEN LIGHTBOX INSPECTOR ================= */
+    /* ================= LIGHTBOX ================= */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 8, 0.95);
+      background: rgba(4, 5, 8, 0.96);
       backdrop-filter: blur(18px);
       z-index: 1000;
       display: none;
@@ -680,15 +649,7 @@
       padding: 18px;
     }
 
-    .lightbox.open {
-      display: flex;
-      animation: fadeIn 0.22s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .lightbox.open { display: flex; }
 
     .lb-header {
       display: flex;
@@ -715,9 +676,6 @@
       color: #fff;
       font-size: 20px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .lb-stage {
@@ -729,7 +687,6 @@
       max-width: 1050px;
       width: 100%;
       margin: 12px auto;
-      overflow: hidden;
     }
 
     .lb-stage img {
@@ -737,7 +694,6 @@
       max-height: 70vh;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
       object-fit: contain;
     }
 
@@ -748,14 +704,11 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: rgba(16, 19, 28, 0.85);
+      background: rgba(16, 19, 28, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .lb-prev { left: 8px; }
@@ -770,7 +723,7 @@
 
     .lb-caption {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 12px;
       color: #fff;
     }
@@ -788,12 +741,11 @@
       font-weight: 800;
       font-size: 0.92rem;
       text-decoration: none;
-      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
     }
 
-    /* ================= HOW IT WORKS / CUSTOM ORDER BANNER ================= */
+    /* ================= BANNER & FLOAT WA ================= */
     .custom-banner {
-      background: linear-gradient(135deg, rgba(255, 42, 75, 0.16), rgba(16, 19, 28, 0.9));
+      background: linear-gradient(135deg, rgba(255, 42, 75, 0.16), rgba(16, 19, 28, 0.92));
       border: 1px solid rgba(255, 42, 75, 0.35);
       border-radius: 22px;
       padding: 32px 24px;
@@ -803,7 +755,7 @@
 
     .custom-banner h3 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       margin-bottom: 10px;
     }
 
@@ -815,10 +767,58 @@
       line-height: 1.6;
     }
 
-    /* ================= FLOATING WHATSAPP ================= */
     .float-wa {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 90;
-      background: var(-
+      background: var(--whatsapp);
+      color: #041309;
+      padding: 13px 18px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 28px 20px 85px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN (Tap anytime to skip) -->
+  <div id="splash-screen" title="Tap to enter">
+    <div class="orbital-loader">
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring-inner"></div>
+      <div class="orbit-core"><span>SH</span></div>
+    </div>
+    <div class="splash-title" id="splash-title">STRIKE HUB</div>
+    <div class="splash-sub" id="splash-sub">Loading Tactical Vault...</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon" id="brand-initials">SH</div>
+        <div class="brand-text">
+          <h1 id="brand-name">STRIKE HUB</h1>
+          <span id="brand-sub">SERVICES</span>
+        </div>
+      </a>
+      <a href="#" id="nav-wa-btn" target="_blank" class="nav-cta">WhatsApp Us</a>
+    </div>
+ 
